@@ -30,7 +30,9 @@ const ALLOWED_ORIGINS = [
   'https://innerlife1111.pages.dev',
   'https://innerlife.netlify.app',
   'https://innerlife1111.netlify.app',
-  'https://innerlife-4all.pages.dev'   // 25-10-2026: Innerlife 4all
+  'https://innerlife-4all.pages.dev',  // 25-10-2026: Innerlife 4all
+  'https://aftognosia-4all.pages.dev', // 29-11-2026: Αυτογνωσία
+  'https://aftoexelixi-4all.pages.dev' // 29-11-2026: Αυτοεξέλιξη
 ];
 
 function corsHeaders(origin) {

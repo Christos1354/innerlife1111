@@ -9627,5 +9627,11 @@ location.href="mailto:"+["cyp","11111"].join("")+"@"+["gmail","com"].join(".")+"
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",paint);else paint();
 try{new MutationObserver(paint).observe(document.documentElement,{attributes:true,attributeFilter:["lang"]})}catch(e){}
 })();</script>
+<script>/* 29-11-2026: άνοιγμα πύλης από τα προγράμματα Αυτογνωσία / Αυτοεξέλιξη (π.χ. ?gate=meditation) */
+(function(){var m=/[?&]gate=([a-z0-9-]+)/.exec(location.search);if(!m)return;
+var ok=['meditation','wisdom-philosophy','mystery-relations','photos-daily','wisdom2-science','church'];
+if(ok.indexOf(m[1])<0)return;
+window.addEventListener('load',function(){setTimeout(function(){try{epGoTo(m[1]);}catch(e){}},400);});})();
+</script>
 </body>
 </html>
