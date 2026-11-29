@@ -23,6 +23,9 @@
 const SOURCE_LANG = 'el';
 const GOOGLE_URL = 'https://translation.googleapis.com/language/translate/v2';
 
+// Κωδικοί που η Google θέλει με κεφαλαία (εμείς τους κρατάμε με μικρά)
+const GOOGLE_CASE = { 'zh-tw': 'zh-TW', 'zh-cn': 'zh-CN', 'mni-mtei': 'mni-Mtei' };
+
 const MAX_TEXTS_PER_CALL = 100;
 const MAX_CHARS_PER_CALL = 20000;
 
@@ -32,7 +35,8 @@ const ALLOWED_ORIGINS = [
   'https://innerlife1111.netlify.app',
   'https://innerlife-4all.pages.dev',  // 25-10-2026: Innerlife 4all
   'https://aftognosia-4all.pages.dev', // 29-11-2026: Αυτογνωσία
-  'https://aftoexelixi-4all.pages.dev' // 29-11-2026: Αυτοεξέλιξη
+  'https://aftoexelixi-4all.pages.dev', // 29-11-2026: Αυτοεξέλιξη
+  'https://self-care-4all.pages.dev'   // 29-11-2026: Self-care
 ];
 
 function corsHeaders(origin) {
@@ -157,7 +161,7 @@ async function callGoogleTranslate(texts, target, apiKey) {
     body: JSON.stringify({
       q: texts,
       source: SOURCE_LANG,
-      target: target,
+      target: GOOGLE_CASE[target] || target, // 29-11-2026: σωστή γραφή για zh-TW κ.λπ.
       format: 'text',
     }),
   });
