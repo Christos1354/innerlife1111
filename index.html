@@ -46,6 +46,18 @@ if (window.IL4ALL) {
   document.documentElement.classList.add('il4all');
   var _m = document.querySelector('link[rel="manifest"]'); if (_m) _m.href = 'manifest-4all.json';
 }
+/* 17-12-2026: Κύρια διεύθυνση (canonical) για την Google.
+   innerlife-4all -> ο εαυτός του. Όλες οι άλλες (innerlife1111, praywithcandle.com,
+   Netlify) -> innerlife1111, ώστε η Google να μη διαλέγει το praywithcandle.com. */
+(function(){
+  var k = /innerlife-4all/i.test(location.hostname)
+    ? 'https://innerlife-4all.pages.dev/'
+    : 'https://innerlife1111.pages.dev/';
+  var c = document.createElement('link');
+  c.rel = 'canonical'; c.href = k;
+  document.head.appendChild(c);
+  var o = document.querySelector('meta[property="og:url"]'); if (o) o.content = k;
+})();
 </script>
 <link rel="apple-touch-icon" href="icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
