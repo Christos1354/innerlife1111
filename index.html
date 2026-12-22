@@ -1325,6 +1325,7 @@ body.il-searching #ep-arch-menu{justify-content:flex-start!important;padding-top
 body.il-searching #ep-arch-menu > *:not(#search-bar):not(#search-results):not(#ep-back-btn):not(.ep-menu-overlay){display:none!important}
 #il-home{position:relative;z-index:12;width:100%;max-width:620px;min-height:100%;margin:0 auto;padding:6px 14px 4px;box-sizing:border-box;display:flex;flex-direction:column;color:#f3ead0;font-family:Georgia,"Times New Roman",serif}
 #il-top{display:flex;justify-content:flex-end;align-items:center;gap:8px;min-height:34px}
+#il-about{margin-right:auto;background:rgba(4,8,20,.88);border:1px solid rgba(212,175,55,.6);color:#ffd700;border-radius:20px;padding:5px 12px;font-size:15px;cursor:pointer;font-family:Georgia,serif}
 #il-top #gt-wrap-1{margin:0!important}
 #il-top #gt-wrap-1 button[onclick="openPathQuiz()"]{display:none!important}
 #il-search{background:rgba(4,8,20,.88);border:1px solid rgba(212,175,55,.6);color:#ffd700;border-radius:20px;padding:5px 12px;font-size:15px;cursor:pointer}
@@ -1343,7 +1344,7 @@ body.il-searching #ep-arch-menu > *:not(#search-bar):not(#search-results):not(#e
 #il-sign a{color:#c9bd94}
 @media (orientation:landscape) and (max-height:600px){
  #il-home{max-width:1100px;padding-top:4px}
- #il-top{position:absolute;top:6px;right:12px;min-height:0}
+ #il-top{position:absolute;top:6px;left:12px;right:12px;min-height:0}
  #il-head{display:flex;flex-direction:column;align-items:center;padding:2px 0 4px}
  #il-head h1{font-size:22px;letter-spacing:2px}#il-head p{font-size:14px;margin:0}
  #il-gates{grid-template-columns:repeat(5,minmax(0,1fr));grid-auto-rows:auto;gap:14px 10px;align-content:center}
@@ -1354,7 +1355,7 @@ body.il-searching #ep-arch-menu > *:not(#search-bar):not(#search-results):not(#e
 }
 </style>
 <div id="il-home">
-  <div id="il-top"><button id="il-search" type="button" title="Αναζήτηση" onclick="ilOpenSearch()">🔍</button></div>
+  <div id="il-top"><button id="il-about" type="button" onclick="openAbout()">🌿 Σχετικά</button><button id="il-search" type="button" title="Αναζήτηση" onclick="ilOpenSearch()">🔍</button></div>
   <div id="il-head"><h1 class="notranslate" translate="no">INNERLIFE</h1><p>«Ό,τι ψάχνεις υπάρχει ήδη μέσα σου.»</p></div>
   <div id="il-gates"></div>
   <div id="il-sign" class="notranslate" translate="no" data-no-translate="1">Δημιουργία · Created by <b>Χρίστος</b> · <a href="#" data-grapse-mou>✏️ Γράψε μου</a></div>
