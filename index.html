@@ -41,7 +41,8 @@
 <!-- 25-10-2026: Η ίδια σελίδα για innerlife1111 ΚΑΙ innerlife-4all.
      Μόνο στη διεύθυνση innerlife-4all ανάβουν οι θρησκείες. Δοκιμή αλλού: ?4all -->
 <script>
-window.IL4ALL = /innerlife-4all/i.test(location.hostname) || /[?&]4all\b/.test(location.search);
+window.ILOLD = /innerlight-4all/i.test(location.hostname); if (window.ILOLD) document.documentElement.classList.add('il-old');
+window.IL4ALL = /innerlife-4all|innerlight-4all/i.test(location.hostname) || /[?&]4all\b/.test(location.search);
 if (window.IL4ALL) {
   document.documentElement.classList.add('il4all');
   var _m = document.querySelector('link[rel="manifest"]'); if (_m) _m.href = 'manifest-4all.json';
@@ -1319,7 +1320,8 @@ function removeAccents(str) {
 <div id="entrance-page">
 <!-- ════ ΝΕΑ ΠΡΩΤΗ ΣΕΛΙΔΑ: 10 πόρτες — δοκιμή 22-12-2026 ════ -->
 <style>
-#ep-door,#ep-bg-photo,#ep-bg-overlay{display:none!important}
+html:not(.il-old) #ep-door,html:not(.il-old) #ep-bg-photo,html:not(.il-old) #ep-bg-overlay{display:none!important}
+html.il-old #il-home{display:none!important}
 body.il-searching #il-home{display:none}
 body.il-searching #ep-arch-menu{justify-content:flex-start!important;padding-top:24px!important;background:#070d24!important}
 body.il-searching #ep-arch-menu > *:not(#search-bar):not(#search-results):not(#ep-back-btn):not(.ep-menu-overlay){display:none!important}
@@ -9702,6 +9704,7 @@ window.addEventListener('load',function(){setTimeout(function(){try{epGoTo(m[1])
    ['🪞','Αυτογνωσία','Γνώρισε τον εαυτό σου','#ae3ec9',function(){openQuiz()}],
    ['🌱','Αυτοεξέλιξη','Ένα βήμα κάθε μέρα','#5c940d',function(){openPath30()}]
   ];
+  if (window.ILOLD) return; /* innerlight-4all: η παλιά πρώτη σελίδα */
   var box=document.getElementById('il-gates');
   G.forEach(function(g){
     var b=document.createElement('button');
