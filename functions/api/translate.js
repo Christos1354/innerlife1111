@@ -30,6 +30,7 @@ const MAX_TEXTS_PER_CALL = 100;
 const MAX_CHARS_PER_CALL = 20000;
 
 const ALLOWED_ORIGINS = [
+  'https://innerlight-4all.pages.dev', // 22-12-2026: Innerlight 4all
   'https://innerlife1111.pages.dev',
   'https://innerlife.netlify.app',
   'https://innerlife1111.netlify.app',

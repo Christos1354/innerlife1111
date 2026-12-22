@@ -4,6 +4,7 @@
 // (Cloudflare Dashboard → το Pages project σου → Settings → Functions → KV namespace bindings)
 
 const ALLOWED_ORIGINS = [
+  'https://innerlight-4all.pages.dev', // 22-12-2026: Innerlight 4all
   'https://innerlife1111.pages.dev',
   'https://innerlife.netlify.app',
   'https://innerlife1111.netlify.app',

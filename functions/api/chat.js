@@ -9,6 +9,7 @@
 
 // 25-10-2026: CORS, ώστε να δουλεύει και από το Innerlife 4all (innerlife-4all.pages.dev)
 const ALLOWED_ORIGINS = [
+  'https://innerlight-4all.pages.dev', // 22-12-2026: Innerlight 4all
   'https://innerlife1111.pages.dev',
   'https://innerlife.netlify.app',
   'https://innerlife1111.netlify.app',
