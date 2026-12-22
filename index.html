@@ -41,7 +41,7 @@
 <!-- 25-10-2026: Η ίδια σελίδα για innerlife1111 ΚΑΙ innerlife-4all.
      Μόνο στη διεύθυνση innerlife-4all ανάβουν οι θρησκείες. Δοκιμή αλλού: ?4all -->
 <script>
-window.IL4ALL = /innerlife-4all/i.test(location.hostname) || /[?&]4all\b/.test(location.search);
+window.IL4ALL = /innerlife-4all|innerlight-4all/i.test(location.hostname) || /[?&]4all\b/.test(location.search);
 if (window.IL4ALL) {
   document.documentElement.classList.add('il4all');
   var _m = document.querySelector('link[rel="manifest"]'); if (_m) _m.href = 'manifest-4all.json';
