@@ -1317,6 +1317,48 @@ function removeAccents(str) {
 <body>
 
 <div id="entrance-page">
+<!-- ════ ΝΕΑ ΠΡΩΤΗ ΣΕΛΙΔΑ: 10 πόρτες — δοκιμή 22-12-2026 ════ -->
+<style>
+#ep-door,#ep-bg-photo,#ep-bg-overlay{display:none!important}
+body.il-searching #il-home{display:none}
+body.il-searching #ep-arch-menu{justify-content:flex-start!important;padding-top:24px!important;background:#070d24!important}
+body.il-searching #ep-arch-menu > *:not(#search-bar):not(#search-results):not(#ep-back-btn):not(.ep-menu-overlay){display:none!important}
+#il-home{position:relative;z-index:12;width:100%;max-width:620px;min-height:100%;margin:0 auto;padding:6px 14px 4px;box-sizing:border-box;display:flex;flex-direction:column;color:#f3ead0;font-family:Georgia,"Times New Roman",serif}
+#il-top{display:flex;justify-content:flex-end;align-items:center;gap:8px;min-height:34px}
+#il-top #gt-wrap-1{margin:0!important}
+#il-top #gt-wrap-1 button[onclick="openPathQuiz()"]{display:none!important}
+#il-search{background:rgba(4,8,20,.88);border:1px solid rgba(212,175,55,.6);color:#ffd700;border-radius:20px;padding:5px 12px;font-size:15px;cursor:pointer}
+#il-head{text-align:center;padding:0 0 10px}
+#il-head h1{font-family:Cinzel,serif;font-weight:600;color:#d9b54a;font-size:clamp(26px,7.5vw,40px);line-height:1;margin:0;letter-spacing:3px}
+#il-head p{font-style:italic;font-size:clamp(16px,4.3vw,20px);line-height:1.3;margin:6px auto 0}
+#il-gates{flex:1;display:grid;grid-template-columns:repeat(2,fit-content(48%));justify-content:center;grid-auto-rows:minmax(auto,1fr);gap:8px 22px;padding:4px 0 6px;min-height:0}
+.il-g{background:none;border:0;padding:0;color:#f3ead0;display:flex;align-items:center;gap:8px;text-align:left;cursor:pointer;font-family:inherit}
+.il-a{flex:none;display:flex;align-items:center;justify-content:center;width:clamp(46px,13vw,64px);height:100%;min-height:56px;max-height:84px;border-radius:999px 999px 8px 8px;border:2px solid var(--c);background:radial-gradient(circle at 50% 35%,color-mix(in srgb,var(--c) 75%,#fff),color-mix(in srgb,var(--c) 35%,#070d24) 75%);transition:transform .25s}
+.il-g:hover .il-a,.il-g:active .il-a{transform:scale(1.06)}
+.il-i{font-size:clamp(20px,6vw,28px);line-height:1}
+.il-t{display:flex;flex-direction:column}
+.il-w{font-family:Cinzel,serif;font-weight:600;font-size:clamp(16px,4.6vw,20px);line-height:1.15;color:var(--c2)}
+.il-n{font-size:clamp(12px,3.4vw,14px);color:#c9bd94;line-height:1.25;margin-top:2px}
+#il-sign{text-align:center;color:#8f876c;font-size:12px;padding:2px 0 6px}
+#il-sign a{color:#c9bd94}
+@media (orientation:landscape) and (max-height:600px){
+ #il-home{max-width:1100px;padding-top:4px}
+ #il-top{position:absolute;top:6px;right:12px;min-height:0}
+ #il-head{display:flex;flex-direction:column;align-items:center;padding:2px 0 4px}
+ #il-head h1{font-size:22px;letter-spacing:2px}#il-head p{font-size:14px;margin:0}
+ #il-gates{grid-template-columns:repeat(5,minmax(0,1fr));grid-auto-rows:auto;gap:14px 10px;align-content:center}
+ .il-g{flex-direction:column;text-align:center;gap:2px}
+ .il-a{width:42px;height:52px;min-height:52px}
+ .il-t{align-items:center}.il-i{font-size:22px}.il-w{font-size:16px}.il-n{font-size:12px}
+ #il-sign{font-size:11px;padding:0 0 4px}
+}
+</style>
+<div id="il-home">
+  <div id="il-top"><button id="il-search" type="button" title="Αναζήτηση" onclick="ilOpenSearch()">🔍</button></div>
+  <div id="il-head"><h1 class="notranslate" translate="no">INNERLIFE</h1><p>«Ό,τι ψάχνεις υπάρχει ήδη μέσα σου.»</p></div>
+  <div id="il-gates"></div>
+  <div id="il-sign" class="notranslate" translate="no" data-no-translate="1">Δημιουργία · Created by <b>Χρίστος</b> · <a href="#" data-grapse-mou>✏️ Γράψε μου</a></div>
+</div>
   <div id="ep-bg-photo"></div>
   <div id="ep-bg-overlay"></div>
   <div id="ep-bgstars" style="position:absolute;inset:0;pointer-events:none;z-index:1;"></div>
@@ -9643,6 +9685,54 @@ try{new MutationObserver(paint).observe(document.documentElement,{attributes:tru
 var ok=['meditation','wisdom-philosophy','mystery-relations','photos-daily','wisdom2-science','church'];
 if(ok.indexOf(m[1])<0)return;
 window.addEventListener('load',function(){setTimeout(function(){try{epGoTo(m[1]);}catch(e){}},400);});})();
+</script>
+<script>
+/* ════ ΝΕΑ ΠΡΩΤΗ ΣΕΛΙΔΑ: 10 πόρτες — δοκιμή 22-12-2026 ════ */
+(function(){
+  var G=[
+   ['🌊','Ηρεμία','Νους & Ειρήνη','#2f7fd6',function(){epGoTo('meditation')}],
+   ['💞','Αγάπη','Γαλήνη & Σχέσεις','#d6336c',function(){epGoTo('mystery-relations')}],
+   ['✨','Νόημα','Γνώση & Φιλοσοφία','#d98a1c',function(){epGoTo('wisdom-philosophy')}],
+   ['🌿','Υγεία','Υγεία & Καθημερινότητα','#2f9e44',function(){epGoTo('photos-daily')}],
+   ['☀️','Ελπίδα','Ελπίδα & Επιστήμη','#e8590c',function(){epGoTo('wisdom2-science')}],
+   ['🕯️','Προσευχή','Άναψε ένα κερί','#c9a227',function(){epGoTo('church')}],
+   ['🎵','Μουσική','Πύλη της Μουσικής','#7048e8',function(){epGoTo('music-direct')}],
+   ['🏛️','Σοφία','7 ημέρες με τους Σοφούς','#1098ad',function(){ep7Open()}],
+   ['🪞','Αυτογνωσία','Γνώρισε τον εαυτό σου','#ae3ec9',function(){openQuiz()}],
+   ['🌱','Αυτοεξέλιξη','Ένα βήμα κάθε μέρα','#5c940d',function(){openPath30()}]
+  ];
+  var box=document.getElementById('il-gates');
+  G.forEach(function(g){
+    var b=document.createElement('button');
+    b.type='button'; b.className='il-g';
+    b.style.setProperty('--c',g[3]);
+    b.style.setProperty('--c2','color-mix(in srgb,'+g[3]+' 55%,#fff)');
+    b.innerHTML='<span class="il-a"><span class="il-i">'+g[0]+'</span></span><span class="il-t"><span class="il-w">'+g[1]+'</span><span class="il-n">'+g[2]+'</span></span>';
+    b.addEventListener('click',function(){ try{ g[4](); }catch(e){ console.error(e); } });
+    box.appendChild(b);
+  });
+  /* το κουμπί μετάφρασης μεταφέρεται πάνω δεξιά */
+  var gw=document.getElementById('gt-wrap-1'), top=document.getElementById('il-top');
+  if(gw && top) top.appendChild(gw);
+  /* Αναζήτηση: ανοίγει μόνο τη μπάρα αναζήτησης */
+  window.ilOpenSearch=function(){
+    document.body.classList.add('il-searching');
+    epOpenMenu();
+    setTimeout(function(){ var i=document.getElementById('search-input'); if(i) i.focus(); },60);
+  };
+  /* Επιστροφή από τις πύλες → στις 10 πόρτες */
+  var _back=window.goBackToDoors;
+  window.goBackToDoors=function(){
+    if(_back) _back.apply(this,arguments);
+    document.body.classList.remove('il-searching');
+    document.getElementById('ep-arch-menu').style.display='none';
+  };
+  var _epBack=window.epGoBack;
+  window.epGoBack=function(){
+    if(_epBack) _epBack.apply(this,arguments);
+    document.body.classList.remove('il-searching');
+  };
+})();
 </script>
 </body>
 </html>
