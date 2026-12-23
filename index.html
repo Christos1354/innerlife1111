@@ -41,7 +41,7 @@
 <!-- 25-10-2026: Η ίδια σελίδα για innerlife1111 ΚΑΙ innerlife-4all.
      Μόνο στη διεύθυνση innerlife-4all ανάβουν οι θρησκείες. Δοκιμή αλλού: ?4all -->
 <script>
-window.ILOLD = /innerlight-4all/i.test(location.hostname); if (window.ILOLD) document.documentElement.classList.add('il-old');
+window.ILOLD = /innerlight-4all|innerlife1111|praywithcandle/i.test(location.hostname); if (window.ILOLD) document.documentElement.classList.add('il-old');
 window.IL4ALL = /innerlife-4all|innerlight-4all/i.test(location.hostname) || /[?&]4all\b/.test(location.search);
 if (window.IL4ALL) {
   document.documentElement.classList.add('il4all');
