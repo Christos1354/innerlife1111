@@ -591,6 +591,8 @@ button, .lang-btn, .cat-btn, .menu-btn, .toc-btn, .ka-b {
 }
 .arch-btn:hover { transform:scale(1.03); }
 .arch-svg { width:100%; flex:1; min-height:0; overflow:visible; }
+#gt-wrap-2 .ep-random-land{ display:none; }
+@media (orientation:landscape) and (max-height:600px){ #gt-wrap-2 .ep-random-land{ display:inline-block; padding:5px 14px !important; font-size:12px !important; } }
 /* ═══ 23-12-2026 (δοκιμή 2): ίσες πύλες, κάτω πύλες στα κενά, γράμματα κοντά ═══ */
 #ep-arch-menu{ --aw:min(22vw, calc(var(--hroom) / 1.3)); --hroom:calc((100dvh - 250px - var(--gcb,58px)) / 2 - 2.8em); --g:min(70px, calc((100vw - 24px - 4 * var(--aw)) / 3)); }
 #ep-arch-menu .arch-grid{ flex:none; justify-content:center; gap:10px; }
@@ -605,10 +607,13 @@ button, .lang-btn, .cat-btn, .menu-btn, .toc-btn, .ka-b {
 #ep-arch-menu .gold-circle-btn{ width:clamp(44px,12.5vw,64px) !important; height:clamp(44px,12.5vw,64px) !important; min-width:clamp(44px,12.5vw,64px) !important; min-height:clamp(44px,12.5vw,64px) !important; }
 #ep-arch-menu .gold-circle-label{ font-size:clamp(7px,2.1vw,12px) !important; letter-spacing:0 !important; }
 @media (orientation:landscape) and (max-height:600px){
- #ep-arch-menu{ --aw:calc((100dvh - 294px) / 2.6); --g:clamp(20px,8vw,90px); justify-content:flex-start !important; }
+ #ep-arch-menu{ --aw:clamp(34px, calc((100dvh - 262px) / 2.4), 70px); --g:clamp(70px,10vw,130px); justify-content:flex-start !important; }
  #ep-arch-menu .arch-grid{ gap:0; padding:0; }
  #ep-arch-menu #ep-back-btn{ margin-top:2px !important; }
- #ep-arch-menu .arch-label{ min-height:0; width:auto; white-space:nowrap; }
+ #ep-arch-menu #ep-subtitle{ display:none; }
+ #ep-arch-menu #ep-random-wrap{ display:none !important; }
+ #ep-arch-menu #search-bar{ margin-top:4px !important; }
+ #ep-arch-menu .arch-label{ min-height:2.4em; width:calc(var(--aw) + var(--g) - 6px); white-space:normal; font-size:12px !important; line-height:1.15; max-width:none !important; }
  #ep-arch-menu .gold-circle-btn{ width:40px !important; height:40px !important; min-width:40px !important; min-height:40px !important; }
  #ep-arch-menu{ --gcb:12px; }
  #ep-arch-menu .gold-circle-wrap{ top:calc(100% + 4px); }
@@ -1702,8 +1707,8 @@ body.il-searching #ep-arch-menu > *:not(#search-bar):not(#search-results):not(#e
       box-shadow:0 4px 20px rgba(0,0,0,0.7);font-family:Georgia,serif;">
     </div>
 <!-- ═══ RANDOM ΚΟΥΜΠΙ ΓΙΑ ΟΛΟ ΤΟ SITE ═══ -->
-<div style="display:flex;justify-content:center;margin-bottom:6px;position:relative;z-index:10;">
- <button onclick="openRandomContent()"
+<div id="ep-random-wrap" style="display:flex;justify-content:center;margin-bottom:6px;position:relative;z-index:10;">
+ <button id="ep-random-btn" onclick="openRandomContent()"
   style="background:rgba(212,175,55,0.15);color:#f0d060;border:2px solid #f0d060;
   padding:8px 20px;border-radius:30px;font-size:13px;font-weight:700;cursor:pointer;
   font-family:Georgia,serif;letter-spacing:0.06em;transition:all 0.3s;
@@ -9714,6 +9719,9 @@ if(ok.indexOf(m[1])<0)return;
 window.addEventListener('load',function(){setTimeout(function(){try{epGoTo(m[1]);}catch(e){}},400);});})();
 </script>
 <script>
+/* 23-12-2026: στο οριζόντιο κινητό το «Τυχαίο κείμενο» μπαίνει στην ίδια γραμμή με τα άλλα κουμπιά */
+(function(){ var b=document.getElementById('ep-random-btn'), w=document.getElementById('gt-wrap-2'); if(!b||!w) return;
+  var c=b.cloneNode(true); c.id='ep-random-btn-2'; c.className='ep-random-land'; w.appendChild(c); })();
 /* ════ ΝΕΑ ΠΡΩΤΗ ΣΕΛΙΔΑ: 10 πόρτες — δοκιμή 22-12-2026 ════ */
 (function(){
   var G=[
