@@ -592,23 +592,28 @@ button, .lang-btn, .cat-btn, .menu-btn, .toc-btn, .ka-b {
 .arch-btn:hover { transform:scale(1.03); }
 .arch-svg { width:100%; flex:1; min-height:0; overflow:visible; }
 /* ═══ 23-12-2026 (δοκιμή 2): ίσες πύλες, κάτω πύλες στα κενά, γράμματα κοντά ═══ */
-#ep-arch-menu{ --aw:min(22vw, calc(var(--hroom) / 1.3)); --hroom:calc((100dvh - 250px) / 2 - 2.8em); --g:min(70px, calc((100vw - 24px - 4 * var(--aw)) / 3)); }
+#ep-arch-menu{ --aw:min(22vw, calc(var(--hroom) / 1.3)); --hroom:calc((100dvh - 250px - var(--gcb,58px)) / 2 - 2.8em); --g:min(70px, calc((100vw - 24px - 4 * var(--aw)) / 3)); }
 #ep-arch-menu .arch-grid{ flex:none; justify-content:center; gap:10px; }
 #ep-arch-menu .arch-row{ flex:none; position:relative; justify-content:center; align-items:flex-start; gap:var(--g); }
 #ep-arch-menu .arch-row .arch-btn{ flex:none; width:var(--aw); max-width:none; padding:0; justify-content:flex-start; }
 #ep-arch-menu .arch-svg{ flex:none; width:var(--aw); height:calc(var(--aw) * 1.3); }
 #ep-arch-menu .arch-label{ min-height:2.6em; width:calc(var(--aw) + var(--g)); margin-top:2px; }
-#ep-arch-menu .gold-circle-wrap{ position:absolute; bottom:0; }
-#ep-arch-menu .arch-row .gold-circle-wrap:first-child{ left:0; }
-#ep-arch-menu .arch-row .gold-circle-wrap:last-child{ right:0; }
+#ep-arch-menu .gold-circle-wrap{ position:absolute; top:calc(100% + 10px); }
+#ep-arch-menu .arch-grid{ margin-bottom:var(--gcb,58px); }
+#ep-arch-menu .arch-row .gold-circle-wrap:first-child{ left:9%; }
+#ep-arch-menu .arch-row .gold-circle-wrap:last-child{ right:9%; }
 #ep-arch-menu .gold-circle-btn{ width:clamp(44px,12.5vw,64px) !important; height:clamp(44px,12.5vw,64px) !important; min-width:clamp(44px,12.5vw,64px) !important; min-height:clamp(44px,12.5vw,64px) !important; }
 #ep-arch-menu .gold-circle-label{ font-size:clamp(7px,2.1vw,12px) !important; letter-spacing:0 !important; }
 @media (orientation:landscape) and (max-height:600px){
- #ep-arch-menu{ --aw:calc((100dvh - 275px) / 2.6); --g:clamp(20px,8vw,90px); }
+ #ep-arch-menu{ --aw:calc((100dvh - 294px) / 2.6); --g:clamp(20px,8vw,90px); justify-content:flex-start !important; }
  #ep-arch-menu .arch-grid{ gap:0; padding:0; }
  #ep-arch-menu #ep-back-btn{ margin-top:2px !important; }
  #ep-arch-menu .arch-label{ min-height:0; width:auto; white-space:nowrap; }
- #ep-arch-menu .gold-circle-btn{ width:54px !important; height:54px !important; min-width:54px !important; min-height:54px !important; }
+ #ep-arch-menu .gold-circle-btn{ width:40px !important; height:40px !important; min-width:40px !important; min-height:40px !important; }
+ #ep-arch-menu{ --gcb:12px; }
+ #ep-arch-menu .gold-circle-wrap{ top:calc(100% + 4px); }
+ #ep-arch-menu .arch-row .gold-circle-wrap:first-child{ left:24%; }
+ #ep-arch-menu .arch-row .gold-circle-wrap:last-child{ right:24%; }
 }
 .tts-arch-btn {
   background: none;
