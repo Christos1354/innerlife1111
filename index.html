@@ -591,6 +591,24 @@ button, .lang-btn, .cat-btn, .menu-btn, .toc-btn, .ka-b {
 }
 .arch-btn:hover { transform:scale(1.03); }
 .arch-svg { width:100%; flex:1; min-height:0; overflow:visible; }
+/* ═══ 23-12-2026 (δοκιμή): ίσες πύλες, ίσες αποστάσεις, ίδια ευθεία ═══ */
+#ep-arch-menu{ --g:clamp(12px,5vw,70px); --aw:min(20vw, calc((100vw - 24px - 3 * var(--g)) / 4), calc(var(--hroom) / 1.3)); --hroom:calc((100dvh - var(--hdr,250px)) / 2 - 2.8em); }
+
+#ep-arch-menu .arch-grid{ flex:none; justify-content:center; gap:14px; }
+#ep-arch-menu .arch-row{ flex:none; position:relative; justify-content:center; align-items:flex-start; gap:var(--g); }
+#ep-arch-menu .arch-row .arch-btn{ flex:none; width:var(--aw); max-width:none; padding:0; justify-content:flex-start; }
+#ep-arch-menu .arch-svg{ flex:none; width:var(--aw); height:calc(var(--aw) * 1.3); }
+#ep-arch-menu .arch-label{ min-height:2.6em; width:calc(var(--aw) + var(--g) - 4px); margin-top:3px; }
+#ep-arch-menu .gold-circle-wrap{ position:absolute; top:0; height:calc(var(--aw) * 1.3); justify-content:center; }
+#ep-arch-menu .arch-row .gold-circle-wrap:first-child{ left:2px; }
+#ep-arch-menu .arch-row .gold-circle-wrap:last-child{ right:2px; }
+#ep-arch-menu .gold-circle-label{ font-size:clamp(6.5px,1.75vw,11px) !important; letter-spacing:0 !important; }
+@media (orientation:landscape) and (max-height:600px){
+ #ep-arch-menu{ --g:clamp(20px,8vw,90px); --aw:calc((100dvh - 275px) / 2.6); }
+ #ep-arch-menu .arch-grid{ gap:0; padding:0; }
+ #ep-arch-menu #ep-back-btn{ margin-top:2px !important; }
+ #ep-arch-menu .arch-label{ min-height:0; width:auto; white-space:nowrap; margin-top:2px; }
+}
 .tts-arch-btn {
   background: none;
   border: none;
