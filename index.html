@@ -41,7 +41,7 @@
 <!-- 25-10-2026: Η ίδια σελίδα για innerlife1111 ΚΑΙ innerlife-4all.
      Μόνο στη διεύθυνση innerlife-4all ανάβουν οι θρησκείες. Δοκιμή αλλού: ?4all -->
 <script>
-window.ILOLD = /innerlight-4all|innerlife1111|praywithcandle/i.test(location.hostname); if (window.ILOLD) document.documentElement.classList.add('il-old');
+window.ILOLD = /innerlife-4all|innerlife1111|praywithcandle/i.test(location.hostname); if (window.ILOLD) document.documentElement.classList.add('il-old');
 window.IL4ALL = /innerlife-4all|innerlight-4all/i.test(location.hostname) || /[?&]4all\b/.test(location.search);
 if (window.IL4ALL) {
   document.documentElement.classList.add('il4all');
@@ -591,6 +591,11 @@ button, .lang-btn, .cat-btn, .menu-btn, .toc-btn, .ka-b {
 }
 .arch-btn:hover { transform:scale(1.03); }
 .arch-svg { width:100%; flex:1; min-height:0; overflow:visible; }
+/* 23-12-2026: όλες οι πύλες ίδιο μέγεθος (ίδιο πλάτος, ίδιο ύψος ετικέτας) */
+#ep-arch-menu .arch-row .arch-btn{ flex:0 0 20%; max-width:20%; }
+#ep-arch-menu .arch-row{ align-items:stretch; }
+#ep-arch-menu .arch-label{ height:2.7em; display:flex; flex-direction:column; justify-content:flex-start; overflow:visible; }
+#ep-arch-menu .gold-circle-wrap{ justify-content:center; }
 .tts-arch-btn {
   background: none;
   border: none;
@@ -9690,6 +9695,8 @@ if(ok.indexOf(m[1])<0)return;
 window.addEventListener('load',function(){setTimeout(function(){try{epGoTo(m[1]);}catch(e){}},400);});})();
 </script>
 <script>
+/* 23-12-2026: οι πύλες κάθονται ακριβώς πάνω από το όνομά τους */
+document.querySelectorAll('#ep-arch-menu .arch-svg').forEach(function(v){v.setAttribute('preserveAspectRatio','xMidYMax meet');});
 /* ════ ΝΕΑ ΠΡΩΤΗ ΣΕΛΙΔΑ: 10 πόρτες — δοκιμή 22-12-2026 ════ */
 (function(){
   var G=[
