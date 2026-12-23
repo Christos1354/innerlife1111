@@ -48,6 +48,7 @@ self.addEventListener('fetch', e => {
     url.includes('googleapis') ||
     url.includes('gstatic') ||
     url.includes('translate.goog') ||
+    url.includes('raw.githubusercontent') || /* 23-12-2026: ο κατάλογος του λουκέτου πάντα φρέσκος */
     url.includes('/api/')
   ) return;
 
