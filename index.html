@@ -591,11 +591,6 @@ button, .lang-btn, .cat-btn, .menu-btn, .toc-btn, .ka-b {
 }
 .arch-btn:hover { transform:scale(1.03); }
 .arch-svg { width:100%; flex:1; min-height:0; overflow:visible; }
-/* 23-12-2026: όλες οι πύλες ίδιο μέγεθος (ίδιο πλάτος, ίδιο ύψος ετικέτας) */
-#ep-arch-menu .arch-row .arch-btn{ flex:0 0 20%; max-width:20%; }
-#ep-arch-menu .arch-row{ align-items:stretch; }
-#ep-arch-menu .arch-label{ height:2.7em; display:flex; flex-direction:column; justify-content:flex-start; overflow:visible; }
-#ep-arch-menu .gold-circle-wrap{ justify-content:center; }
 .tts-arch-btn {
   background: none;
   border: none;
@@ -9695,8 +9690,24 @@ if(ok.indexOf(m[1])<0)return;
 window.addEventListener('load',function(){setTimeout(function(){try{epGoTo(m[1]);}catch(e){}},400);});})();
 </script>
 <script>
-/* 23-12-2026: οι πύλες κάθονται ακριβώς πάνω από το όνομά τους */
-document.querySelectorAll('#ep-arch-menu .arch-svg').forEach(function(v){v.setAttribute('preserveAspectRatio','xMidYMax meet');});
+/* 23-12-2026: οι 3 κάτω πύλες ίδιο μέγεθος με τις 4 πάνω — οι θέσεις μένουν ίδιες */
+(function(){
+  function eq(){
+    var rows=document.querySelectorAll('#ep-arch-menu .arch-row');
+    if(rows.length<2) return;
+    var bot=rows[1].querySelectorAll('.arch-svg');
+    bot.forEach(function(v){ v.style.width=''; v.style.height=''; v.style.flex=''; });
+    var t=rows[0].querySelector('.arch-svg'); if(!t) return;
+    var r=t.getBoundingClientRect(); if(!r.width||!r.height) return;
+    var k=Math.min(r.width/100, r.height/130), w=100*k, h=130*k;
+    bot.forEach(function(v){ v.style.flex='none'; v.style.width=w+'px'; v.style.height=h+'px'; });
+  }
+  window.ilEqualArches=eq;
+  var _open=window.epOpenMenu;
+  if(_open) window.epOpenMenu=function(){ var x=_open.apply(this,arguments); requestAnimationFrame(function(){requestAnimationFrame(eq);}); return x; };
+  var m=document.getElementById('ep-arch-menu'); if(m) new MutationObserver(function(){ if(m.style.display!=='none') requestAnimationFrame(eq); }).observe(m,{attributes:true,attributeFilter:['style']});
+  addEventListener('resize',function(){ if(getComputedStyle(document.getElementById('ep-arch-menu')).display!=='none') eq(); });
+})();
 /* ════ ΝΕΑ ΠΡΩΤΗ ΣΕΛΙΔΑ: 10 πόρτες — δοκιμή 22-12-2026 ════ */
 (function(){
   var G=[
