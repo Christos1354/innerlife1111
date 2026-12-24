@@ -27,7 +27,7 @@ const GOOGLE_URL = 'https://translation.googleapis.com/language/translate/v2';
 const GOOGLE_CASE = { 'zh-tw': 'zh-TW', 'zh-cn': 'zh-CN', 'mni-mtei': 'mni-Mtei' };
 
 const MAX_TEXTS_PER_CALL = 100;
-const MAX_CHARS_PER_CALL = 20000;
+const MAX_CHARS_PER_CALL = 4000; // 24-12-2026: μικρές ομάδες, ώστε να χωρούν στο ημερήσιο όριο της Google
 
 const ALLOWED_ORIGINS = [
   'https://innerlight-4all.pages.dev', // 22-12-2026: Innerlight 4all
