@@ -29,6 +29,40 @@ const GOOGLE_CASE = { 'zh-tw': 'zh-TW', 'zh-cn': 'zh-CN', 'mni-mtei': 'mni-Mtei'
 const MAX_TEXTS_PER_CALL = 100;
 const MAX_CHARS_PER_CALL = 4000; // 24-12-2026: μικρές ομάδες, ώστε να χωρούν στο ημερήσιο όριο της Google
 
+// 24-12-2026: ΦΡΕΝΟ ΧΡΕΩΣΕΩΝ. Η Google δίνει δωρεάν 500.000 χαρακτήρες τον μήνα.
+// Μόλις φτάσουμε ένα από τα δύο όρια, ΔΕΝ ρωτάμε άλλο την Google· τα αποθηκευμένα
+// συνεχίζουν να φαίνονται μεταφρασμένα και τα υπόλοιπα μένουν στα ελληνικά.
+const DAY_LIMIT = 15000;
+const MONTH_LIMIT = 400000;
+
+function usageKeys() {
+  const d = new Date().toISOString();
+  return { day: 'use:' + d.slice(0, 10), month: 'use:' + d.slice(0, 7) };
+}
+
+async function readUsage(kv) {
+  const k = usageKeys();
+  const [d, m] = await Promise.all([kv.get(k.day), kv.get(k.month)]);
+  return { k, day: Number(d) || 0, month: Number(m) || 0 };
+}
+
+// Γράφει ΠΡΩΤΑ τη χρήση και μετά επιτρέπει. Σε κάθε αποτυχία η απάντηση είναι όχι.
+async function reserve(kv, chars) {
+  if (!kv) return false;
+  for (let attempt = 0; attempt < 3; attempt++) {
+    try {
+      const u = await readUsage(kv);
+      if (u.day + chars > DAY_LIMIT || u.month + chars > MONTH_LIMIT) return false;
+      await kv.put(u.k.month, String(u.month + chars), { expirationTtl: 5184000 });
+      await kv.put(u.k.day, String(u.day + chars), { expirationTtl: 259200 });
+      return true;
+    } catch (e) {
+      await new Promise((ok) => setTimeout(ok, 1100));
+    }
+  }
+  return false;
+}
+
 const ALLOWED_ORIGINS = [
   'https://innerlight-4all.pages.dev', // 22-12-2026: Innerlight 4all
   'https://innerlife1111.pages.dev',
@@ -61,7 +95,17 @@ export async function onRequestOptions(context) {
 export async function onRequestGet(context) {
   const { env } = context;
   const out = { key: !!env.GOOGLE_TRANSLATE_API_KEY, kv: !!env.TRANSLATE_KV };
-  if (out.key) {
+  if (out.kv) {
+    const u = await readUsage(env.TRANSLATE_KV).catch(() => null);
+    if (u) {
+      out.today = u.day + '/' + DAY_LIMIT;
+      out.month = u.month + '/' + MONTH_LIMIT;
+    }
+  }
+  if (out.key && !(await reserve(env.TRANSLATE_KV, 3))) {
+    out.google = 'PAUSED';
+    out.reason = 'our own limit';
+  } else if (out.key) {
     try {
       const t = await callGoogleTranslate(['φως'], 'en', env.GOOGLE_TRANSLATE_API_KEY);
       out.google = 'OK';
@@ -131,6 +175,27 @@ export async function onRequestPost(context) {
       missing.push(i);
     })
   );
+
+  // Φρένο: μία κράτηση για όλο το αίτημα· αν δεν χωράει ολόκληρο, όσα χωρούν
+  if (missing.length) {
+    let room = 0;
+    try {
+      const u = await readUsage(kv);
+      room = Math.min(DAY_LIMIT - u.day, MONTH_LIMIT - u.month);
+    } catch (e) { room = 0; }
+    let sum = 0;
+    const fit = [];
+    for (const i of missing) {
+      if (sum + texts[i].length <= room) { sum += texts[i].length; fit.push(i); }
+      else results[i] = texts[i];
+    }
+    if (fit.length && !(await reserve(kv, sum))) {
+      fit.forEach((i) => { results[i] = texts[i]; });
+      fit.length = 0;
+    }
+    missing.length = 0;
+    fit.forEach((i) => missing.push(i));
+  }
 
   const kvWrites = [];
   let batchStart = 0;
