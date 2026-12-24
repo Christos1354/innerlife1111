@@ -6937,6 +6937,10 @@ async function _fetchWithTimeout(url, ms, options){
    Κάτι Άλλο, αγαπημένα, αναζήτηση -- αποθηκεύοντας ό,τι μεταφράζεται στη συσκευή
    για να μην ξαναμεταφράζεται. */
 var _tCache = {};
+/* 24-12-2026: αν γύρισε το ίδιο ελληνικό κείμενο, η μετάφραση απέτυχε -- δεν αποθηκεύεται,
+   ξαναδοκιμάζεται μετά από 10 λεπτά */
+var _tRetryAt = {};
+function _tFailed(orig, val){ return val === orig && /[\u0370-\u03FF\u1F00-\u1FFF]/.test(orig); }
 try { _tCache = JSON.parse(localStorage.getItem('innerlife_tcache_v2') || '{}'); } catch(e){ _tCache = {}; }
 /* Καθαρισμός -- πετάει τυχόν παλιά, λανθασμένα αποθηκευμένα μηνύματα σφάλματος
    (κατάλοιπο από το παλιό, πλέον αχρησιμοποίητο MyMemory/Google σύστημα) */
@@ -6944,7 +6948,8 @@ try { _tCache = JSON.parse(localStorage.getItem('innerlife_tcache_v2') || '{}');
   var cleaned = false;
   Object.keys(_tCache).forEach(function(k){
     var v = _tCache[k];
-    if(typeof v === 'string' && /WARNING|LIMIT EXCEEDED|MYMEMORY/i.test(v)){
+    /* 24-12-2026: πετάει και όσα είχαν αποθηκευτεί αμετάφραστα (ίδια με το ελληνικό) */
+    if(typeof v === 'string' && (/WARNING|LIMIT EXCEEDED|MYMEMORY/i.test(v) || _tFailed(k.slice(k.indexOf('::')+2), v))){
       delete _tCache[k];
       cleaned = true;
     }
@@ -7047,6 +7052,7 @@ async function _translateTextList(texts, lang){
   texts.forEach(function(t, i){
     var ck = lang + '::' + t;
     if(_tCache[ck] !== undefined){ newValues[i] = _tCache[ck]; return; }
+    if(_tRetryAt[ck] > Date.now()){ newValues[i] = t; return; }
     toFetch.push(t); toFetchIdx.push(i);
   });
   if(toFetch.length){
@@ -7062,7 +7068,9 @@ async function _translateTextList(texts, lang){
           var translated = await _translateViaBackend(chunkTexts, lang);
           translated.forEach(function(val, ci){
             newValues[chunkIdx[ci]] = val;
-            _tCache[lang+'::'+chunkTexts[ci]] = val;
+            var ck = lang+'::'+chunkTexts[ci];
+            if(_tFailed(chunkTexts[ci], val)) _tRetryAt[ck] = Date.now() + 600000;
+            else _tCache[ck] = val;
           });
         });
       })(start);

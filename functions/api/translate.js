@@ -56,6 +56,24 @@ export async function onRequestOptions(context) {
   return new Response(null, { headers: corsHeaders(origin) });
 }
 
+// 24-12-2026: έλεγχος υγείας — ανοίγοντας /api/translate στον browser φαίνεται
+// αν απαντά η Google και, αν όχι, ο λόγος (χωρίς κλειδί ή προσωπικά στοιχεία).
+export async function onRequestGet(context) {
+  const { env } = context;
+  const out = { key: !!env.GOOGLE_TRANSLATE_API_KEY, kv: !!env.TRANSLATE_KV };
+  if (out.key) {
+    try {
+      const t = await callGoogleTranslate(['φως'], 'en', env.GOOGLE_TRANSLATE_API_KEY);
+      out.google = 'OK';
+      out.test = t[0];
+    } catch (e) {
+      out.google = 'ERROR';
+      out.reason = e.reason || 'network';
+    }
+  }
+  return jsonResponse(out, 200, '');
+}
+
 export async function onRequestPost(context) {
   const { request, env } = context;
   const origin = request.headers.get('Origin') || '';
@@ -169,7 +187,10 @@ async function callGoogleTranslate(texts, target, apiKey) {
   });
   if (!resp.ok) {
     const errText = await resp.text().catch(() => '');
-    throw new Error('Google Translate HTTP ' + resp.status + ' ' + errText.slice(0, 200));
+    const err = new Error('Google Translate HTTP ' + resp.status + ' ' + errText.slice(0, 200));
+    // μόνο οι κωδικοί του σφάλματος, ποτέ το πλήρες μήνυμα
+    err.reason = [resp.status].concat(errText.match(/"(?:reason|status)":\s*"[A-Za-z_]+"/g) || []).join(' ').replace(/"/g, '');
+    throw err;
   }
   const data = await resp.json();
   const translations = data && data.data && data.data.translations;
