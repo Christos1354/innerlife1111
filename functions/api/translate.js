@@ -37,6 +37,7 @@ const ALLOWED_ORIGINS = [
   'https://innerlife-4all.pages.dev',  // 25-10-2026: Innerlife 4all
   'https://aftognosia-4all.pages.dev', // 29-11-2026: Αυτογνωσία
   'https://aftoexelixi-4all.pages.dev', // 29-11-2026: Αυτοεξέλιξη
+  'https://next-2u.pages.dev',         // 24-12-2026: NEXT-2U
   'https://self-care-4all.pages.dev'   // 29-11-2026: Self-care
 ];
 
