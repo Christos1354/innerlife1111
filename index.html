@@ -700,6 +700,14 @@ button, .lang-btn, .cat-btn, .menu-btn, .toc-btn, .ka-b {
     scale: 1.2;   /* ← από 0.8 σε 1.2 = μεγαλύτερη φλόγα */
 }
 .keri { position:absolute; left:0; top:0; width:12px; height:100px; display:none; z-index:500; pointer-events:none; will-change:transform; }
+.candle-travel-light {
+  position:absolute; z-index:60; pointer-events:none; border-radius:50%; mix-blend-mode:color-dodge;
+  background:radial-gradient(circle, rgba(255,190,100,0.62) 0%, rgba(255,160,70,0.40) 25%, rgba(255,130,40,0.16) 50%, transparent 70%);
+}
+.candle-travel-light.sky {
+  mix-blend-mode:screen;
+  background:radial-gradient(circle, rgba(255,236,190,0.75) 0%, rgba(255,200,110,0.42) 9%, rgba(255,165,75,0.24) 26%, rgba(255,140,50,0.09) 48%, transparent 70%);
+}
 .keri-body { width:100%; height:100%; background:url('keri.png') no-repeat center/contain; }
 
 .placed.is-lit::before {
@@ -6033,6 +6041,47 @@ function _appendPrayerEntry(text, animate){
      (παρατηρεί ότι προστέθηκε νέο κείμενο στη σελίδα και το μεταφράζει). */
 }
 
+/* Το αναμμένο κερί ξεκινά από το παγκάρι με τα κεριά και πηγαίνει αργά στη θέση του
+   στο κηροπήγιο. Στις θρησκείες / έναστρο ουρανό, όπου δεν υπάρχει παγκάρι, γεννιέται
+   ψηλά από ένα μικρό φως, σαν αστέρι, και κατεβαίνει με την ίδια αργή κίνηση.
+   Επιστρέφει false όταν δεν γίνεται κίνηση (τότε το κερί εμφανίζεται όπως παλιά). */
+const CANDLE_TRAVEL_MS = 5000; /* ← ΑΛΛΑΞΕ ΕΔΩ: διάρκεια διαδρομής (5000 = 5 δευτερόλεπτα) */
+function _travelCandle(candle){
+  if(!candle.animate) return false;
+  const sky = document.body.classList.contains('candle-neutral') && document.body.dataset.faith !== 'christ'; /* ο Χριστιανισμός έχει την εκκλησία με το παγκάρι */
+  const box = document.getElementById('shrine-box').getBoundingClientRect();
+  const end = candle.getBoundingClientRect();
+  if(!box.width || !end.width) return false;
+  const dx = box.left + box.width *((sky ? 0.42 : 0.57) + Math.random()*(sky ? 0.20 : 0.09)) - (end.left + end.width/2);
+  const dy = box.top  + box.height*(sky ? 0.50 : 0.66) - end.bottom;
+  const lift = box.height*0.10;
+  const at = (x,y,deg) => 'translate('+x.toFixed(1)+'px,'+y.toFixed(1)+'px) rotate('+deg+'deg)';
+  const path = [
+    { offset:0,    opacity:0, transform:at(dx, dy, 0),                  easing:'ease-out' },
+    { offset:0.10, opacity:1, transform:at(dx, dy, 0),                  easing:'ease-in-out' },
+    { offset:0.28, opacity:1, transform:at(dx, dy-lift, 0),             easing:'ease-in-out' },
+    { offset:0.80, opacity:1, transform:at(0, -lift, 0),                easing:'ease-in-out' },
+    { offset:1,    opacity:1, transform:at(0, 0, 0) }
+  ];
+  candle.animate(path, { duration:CANDLE_TRAVEL_MS });
+  /* Στον ουρανό: πρώτα το φως, μετά φανερώνεται σιγά σιγά το κερί μέσα του */
+  if(sky) candle.animate([{opacity:0},{opacity:0,offset:0.35},{opacity:1}], { duration:CANDLE_TRAVEL_MS*0.28 });
+
+  /* Ζεστό φως που ταξιδεύει μαζί με τη φλόγα και φωτίζει ό,τι υπάρχει γύρω της */
+  const size = box.height*0.75; /* ← ΑΛΛΑΞΕ ΕΔΩ: πόσο μακριά φτάνει το φως */
+  const light = document.createElement('div');
+  light.className = 'candle-travel-light' + (sky ? ' sky' : '');
+  light.style.width = light.style.height = size+'px';
+  light.style.left = (end.left + end.width/2 - box.left - size/2)+'px';
+  light.style.top  = (end.top - box.top - size/2)+'px';
+  document.getElementById('shrine-box').appendChild(light);
+  light.animate(path, { duration:CANDLE_TRAVEL_MS });
+  /* Μόλις φτάσει το κερί, το φως χαμηλώνει απαλά και σβήνει */
+  const fade = light.animate([{opacity:1},{opacity:0}], { delay:CANDLE_TRAVEL_MS, duration:1800, easing:'ease-out', fill:'forwards' });
+  fade.onfinish = function(){ light.remove(); };
+  return true;
+}
+
 function lightCandle(){
   const input = document.getElementById('dedication-text');
   const text = (input.value||'').trim() || 'Μία ψυχή';
@@ -6051,8 +6100,9 @@ function lightCandle(){
   incrementCandleCount();
   match.currentTime = 0; match.play();
 
-  /* Απαλή λάμψη γύρω από το νέο κερί */
-  if(candleLight){
+  /* Απαλή λάμψη γύρω από το νέο κερί (όταν ταξιδεύει, έχει ήδη το δικό του φως) */
+  const glow = function(){
+    if(!candleLight) return;
     const r = candle.getBoundingClientRect();
     const box = document.getElementById('shrine-box').getBoundingClientRect();
     const px = ((r.left+r.width/2-box.left)/box.width*100).toFixed(1);
@@ -6061,7 +6111,8 @@ function lightCandle(){
       `radial-gradient(circle at ${px}% ${py}%, rgba(255,200,80,0.3) 0%, rgba(255,160,40,0.12) 15%, transparent 40%)`;
     candleLight.style.opacity='1';
     setTimeout(()=>{ candleLight.style.opacity='0'; }, 900);
-  }
+  };
+  if(!_travelCandle(candle)) glow();
 
   /* ✨ Η προσευχή ανεβαίνει λέξη-λέξη στον ουρανό */
   _animatePrayerRising(text);
@@ -6862,6 +6913,7 @@ function resetChurch() {
   const scroll = document.getElementById('prayer-scroll');
   if(wall) wall.innerHTML='';
   if(scroll) scroll.innerHTML='';
+  document.querySelectorAll('.candle-travel-light').forEach(l=>l.remove());
   fetchGlobalCandleCount();
   /* Σταματά μουσική */
   audio.pause();
