@@ -2,6 +2,7 @@
 <html lang="el">
 <head>
 <meta charset="UTF-8">
+<script>/* 27-12-2026: Κύπρος, Ελλάδα ή συσκευή στα ελληνικά: σε κάθε νέο άνοιγμα ανοίγει στα ελληνικά, ό,τι κι αν διάλεξε ο προηγούμενος */(function(){try{var z='';try{z=Intl.DateTimeFormat().resolvedOptions().timeZone||''}catch(e){}var home=/Nicosia|Famagusta|Athens/.test(z)||/^el/i.test((navigator.languages&&navigator.languages[0])||navigator.language||''),K={'innerlife_lang':'el'};for(var k in K){if(sessionStorage.getItem('anoigma-'+k))continue;sessionStorage.setItem('anoigma-'+k,'1');if(home)localStorage.setItem(k,K[k])}}catch(e){}})();</script>
 <meta name="google" content="notranslate">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0, maximum-scale=5.0, viewport-fit=cover">
 <title>Innerlife | Εσωτερική Αναζήτηση | Άναψε Κερί Online | Spiritual Awakening</title>
@@ -7247,7 +7248,7 @@ function _detectVisitorLang(){
   var saved = null;
   try { saved = localStorage.getItem('innerlife_lang'); } catch(e){}
   /* 13-10-2026: Πρώτη επίσκεψη -- ανοίγει μόνο του στη γλώσσα του υπολογιστή/κινητού του επισκέπτη */
-  if(!saved && window.IL4ALL) saved = _detectVisitorLang();   /* Innerlife 4all */
+  if(!saved) saved = _detectVisitorLang();   /* 27-12-2026: ο ίδιος κανόνας σε όλα τα Innerlife· Κύπρος και Ελλάδα πάντα ελληνικά */
   if(!saved){
     try{
       var sel = document.getElementById('gt-custom-select');
