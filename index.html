@@ -1929,11 +1929,11 @@ html.il-direct #il-id{display:block;flex-shrink:0;width:100%;max-width:700px;tex
 #il-name{font-family:Cinzel,Georgia,serif!important;font-weight:600;color:#ffd75e;font-size:17px;line-height:1.2;letter-spacing:.14em;text-shadow:0 0 16px rgba(255,200,50,.55)}
 #il-lines{display:grid;align-items:center}
 #il-lines > *{grid-area:1/1}
-html.il-direct #ep-arch-menu #ep-subtitle{display:block!important;margin:0!important;padding:0 12px;font-size:13px!important;letter-spacing:.04em!important;line-height:1.35;animation:ilA 20s ease-in-out -6s infinite}
-html.il-direct #ep-arch-menu #daily-thought-box{animation:ilB 20s ease-in-out -6s infinite}
-/* 3 δευτερολεπτα η φραση στην αρχη, μετα αργη αλλαγη καθε 10 (σβησιμο 2 δευτερολεπτα) */
-@keyframes ilA{0%,100%{opacity:.5}5%,45%{opacity:1}55%,95%{opacity:0}}
-@keyframes ilB{0%,100%{opacity:.5}5%,45%{opacity:0}55%,95%{opacity:1}}
+html.il-direct #ep-arch-menu #ep-subtitle{display:block!important;margin:0!important;padding:0 12px;font-size:13px!important;letter-spacing:.04em!important;line-height:1.35;animation:ilA 28s ease-in-out -5s infinite}
+html.il-direct #ep-arch-menu #daily-thought-box{animation:ilB 28s ease-in-out -5s infinite}
+/* 3 δευτερολεπτα η φραση στην αρχη, μετα αλλαγη καθε 14 (σβησιμο 4 δευτερολεπτα, εμφανιση 4) */
+@keyframes ilA{0%,28.57%{opacity:1}42.86%,85.71%{opacity:0}100%{opacity:1}}
+@keyframes ilB{0%,35.71%{opacity:0}50%,78.57%{opacity:1}92.86%,100%{opacity:0}}
 @media (orientation:portrait) and (max-height:690px){
  html.il-direct #ep-arch-menu #gt-wrap-2 button,html.il-direct #ep-arch-menu #ep-random-btn{min-height:34px!important}
  html.il-direct #il-foot button[onclick="openAbout()"]{min-height:26px!important}
