@@ -2298,10 +2298,19 @@ html.il-direct #il-foot .notranslate{font-size:11px!important;opacity:.75!import
     </button>
   </div>
 
+    <style>/* 28-12-2026: η λέξη ΚΟΙΝΟΠΟΙΗΣΗ σε μία γραμμή στα κινητά */
+.share-menu-btn .share-ico{margin-right:.35em}
+@media (max-width:1000px){
+  .share-menu-btn .share-ico{display:none}
+  html body #menu-bar button.single-btn.share-menu-btn{letter-spacing:0 !important;padding-left:1px !important;padding-right:1px !important;white-space:nowrap !important}
+}
+@media (max-width:600px){ html body.candle-neutral #menu-bar button.single-btn.share-menu-btn{font-size:11.5px !important} }
+@media (min-width:601px) and (max-width:1000px){ html body.candle-neutral.christ-menu #menu-bar button.single-btn.share-menu-btn{font-size:1.25vw !important} }
+</style>
     <div class="menu-group">
     <button class="single-btn share-menu-btn" onclick="shareApp()"
       style="border-color:#00aaff !important;box-shadow:0 0 8px rgba(0,170,255,0.5);">
-      🔗 ΜΟΙΡΑΣΟΥ
+      <span class="share-ico">🔗</span>ΚΟΙΝΟΠΟΙΗΣΗ
     </button>
   </div>
 </div>
@@ -2410,8 +2419,8 @@ html.il-direct #il-foot .notranslate{font-size:11px!important;opacity:.75!import
       </div>
     </div>
 
-    <h3 style="color:#f0d060;text-align:center;font-size:14px;letter-spacing:0.2em;margin:0 0 8px;">🔗 <span id="share-title-text">ΜΟΙΡΑΣΟΥ ΜΕ ΦΙΛΟΥΣ</span></h3>
-    <p style="color:rgba(212,175,55,0.6);text-align:center;font-size:10px;margin:0 0 20px;letter-spacing:0.1em;">Μοιράσου αυτόν τον χώρο</p>
+    <h3 style="color:#f0d060;text-align:center;font-size:14px;letter-spacing:0.2em;margin:0 0 8px;">🔗 <span id="share-title-text">ΚΟΙΝΟΠΟΙΗΣΗ ΣΕ ΦΙΛΟΥΣ</span></h3>
+    <p style="color:rgba(212,175,55,0.6);text-align:center;font-size:10px;margin:0 0 20px;letter-spacing:0.1em;">Στείλε το σε όποιον αγαπάς</p>
 
         <div style="display:flex;gap:6px;margin-bottom:18px;">
       <input id="share-url" type="text" readonly
@@ -2434,7 +2443,7 @@ html.il-direct #il-foot .notranslate{font-size:11px!important;opacity:.75!import
 
         <button id="native-share-btn" onclick="nativeShare()"
       style="display:none;margin-top:14px;width:100%;background:#8b6914;color:white;border:none;padding:11px;border-radius:4px;cursor:pointer;font-size:12px;font-family:Georgia,serif;letter-spacing:0.1em;">
-      📤 Μοιράσου μέσω κινητού...
+      📤 Κοινοποίηση μέσω κινητού...
     </button>
   </div>
 </div>
