@@ -43,6 +43,9 @@
      Μόνο στη διεύθυνση innerlife-4all ανάβουν οι θρησκείες. Δοκιμή αλλού: ?4all -->
 <script>
 window.ILOLD = /innerlife-4all|innerlife1111|praywithcandle/i.test(location.hostname); if (window.ILOLD) document.documentElement.classList.add('il-old');
+/* 28-12-2026: κατευθείαν στις πύλες, χωρίς τη σελίδα «Είσοδος».
+   Για να ξαναγυρίσει η παλιά πρώτη σελίδα: άλλαξε το true σε false. */
+window.ILDIRECT = window.ILOLD && true; if (window.ILDIRECT) document.documentElement.classList.add('il-direct');
 window.IL4ALL = /innerlife-4all|innerlight-4all/i.test(location.hostname) || /[?&]4all\b/.test(location.search);
 if (window.IL4ALL) {
   document.documentElement.classList.add('il4all');
@@ -1171,12 +1174,12 @@ html body #ypografi-csm .yp-c { display:block !important; margin:0 !important; f
    (από τις Πύλες) μένει ακριβώς όπως ήταν, με την εκκλησία. ═══ */
 body.candle-neutral #byzantine-border,
 body.candle-neutral .panagia-icon,
-body.candle-neutral #btn-prayer, body.candle-neutral #nav-prayer,
-body.candle-neutral #btn-psalm,  body.candle-neutral #nav-psalm,
-body.candle-neutral #btn-icons { display:none !important; }
-body.candle-neutral .menu-group:has(#btn-prayer),
-body.candle-neutral .menu-group:has(#btn-psalm),
-body.candle-neutral .menu-group:has(#btn-icons) { display:none !important; }
+body.candle-neutral:not(.christ-menu) #btn-prayer, body.candle-neutral:not(.christ-menu) #nav-prayer,
+body.candle-neutral:not(.christ-menu) #btn-psalm,  body.candle-neutral:not(.christ-menu) #nav-psalm,
+body.candle-neutral:not(.christ-menu) #btn-icons { display:none !important; }
+body.candle-neutral:not(.christ-menu) .menu-group:has(#btn-prayer),
+body.candle-neutral:not(.christ-menu) .menu-group:has(#btn-psalm),
+body.candle-neutral:not(.christ-menu) .menu-group:has(#btn-icons) { display:none !important; }
 /* Ουδέτερο τοπίο: απαλός μπλε νυχτερινός ουρανός */
 body.candle-neutral #shrine-box.exotic-landscape {
   background:
@@ -1230,9 +1233,9 @@ body.candle-neutral #menu-bar .bot-btn[onclick="resetChurch()"] { background:rgb
 /* μπλε */
 body.candle-neutral #menu-bar #btn-naoi,
 body.candle-neutral #menu-bar .share-menu-btn { background:rgba(0,40,90,0.75) !important; border-color:#00aaff !important; color:#a8dcff !important; box-shadow:0 0 10px rgba(0,170,255,0.4) !important; text-shadow:0 0 8px rgba(0,170,255,0.5) !important; }
-body.candle-neutral #menu-bar #btn-prayer, body.candle-neutral #menu-bar #nav-prayer,
-body.candle-neutral #menu-bar #btn-psalm, body.candle-neutral #menu-bar #nav-psalm,
-body.candle-neutral #menu-bar #btn-icons { display:none !important; }
+body.candle-neutral:not(.christ-menu) #menu-bar #btn-prayer, body.candle-neutral:not(.christ-menu) #menu-bar #nav-prayer,
+body.candle-neutral:not(.christ-menu) #menu-bar #btn-psalm, body.candle-neutral:not(.christ-menu) #menu-bar #nav-psalm,
+body.candle-neutral:not(.christ-menu) #menu-bar #btn-icons { display:none !important; }
 /* Στενές οθόνες (κινητό όρθιο): 3 στήλες — χρυσά αριστερά, RESET στο κέντρο, μπλε δεξιά */
 @media (max-width:600px){
   body.candle-neutral #menu-bar { grid-template-columns:1fr 0.8fr 1fr !important; }
@@ -1247,6 +1250,41 @@ body.candle-neutral #menu-bar #btn-icons { display:none !important; }
   body.candle-neutral #menu-bar #btn-naoi { grid-column:3; grid-row:1; }
   body.candle-neutral #menu-bar .share-menu-btn { grid-column:3; grid-row:2; }
   body.candle-neutral #menu-bar #nav-music { grid-column:1 / span 3; grid-row:3; }
+}
+
+/* 28-12-2026: στον Χριστιανισμό εμφανίζονται και ΠΡΟΣΕΥΧΕΣ, ΨΑΛΜΟΙ, ΕΙΚΟΝΕΣ */
+body.candle-neutral.christ-menu #menu-bar { grid-template-columns:repeat(8, minmax(0,1fr)) !important; }
+body.candle-neutral.christ-menu #menu-bar #btn-prayer,
+body.candle-neutral.christ-menu #menu-bar #btn-psalm,
+body.candle-neutral.christ-menu #menu-bar #btn-icons {
+  grid-row:1; width:100% !important; height:48px !important; min-height:48px !important; margin:0 !important;
+  border:2px solid #e0b43c !important; border-radius:10px !important; background:#0a0800 !important; color:#ffe060 !important;
+  box-shadow:0 0 10px rgba(224,180,60,0.35) !important; font-weight:700 !important; letter-spacing:0 !important;
+  white-space:normal !important; line-height:1.15 !important; padding:0 2px !important; text-align:center;
+}
+body.candle-neutral.christ-menu #menu-bar button:not(.cat-nav button) { font-size:clamp(9px, 1.45vw, 14px) !important; letter-spacing:0 !important; }
+@media (min-width:601px){ body.candle-neutral.christ-menu #menu-bar #btn-music, body.candle-neutral.christ-menu #menu-bar #mBtn, body.candle-neutral.christ-menu #menu-bar #btn-naoi, body.candle-neutral.christ-menu #menu-bar #btn-prayer, body.candle-neutral.christ-menu #menu-bar #btn-psalm, body.candle-neutral.christ-menu #menu-bar #btn-icons, body.candle-neutral.christ-menu #menu-bar .share-menu-btn { font-size:clamp(9px, 1.45vw, 14px) !important; letter-spacing:0 !important; } }
+body.candle-neutral.christ-menu #menu-bar .cat-nav button { font-size:14px !important; }
+body.candle-neutral.christ-menu #now-playing { display:none !important; }
+body.candle-neutral.christ-menu #menu-bar #btn-prayer { grid-column:1; }
+body.candle-neutral.christ-menu #menu-bar #btn-psalm { grid-column:2; }
+body.candle-neutral.christ-menu #menu-bar #btn-icons { grid-column:3; }
+body.candle-neutral.christ-menu #menu-bar #btn-music { grid-column:4; }
+body.candle-neutral.christ-menu #menu-bar #mBtn { grid-column:5; }
+body.candle-neutral.christ-menu #menu-bar .bot-btn[onclick="resetChurch()"] { grid-column:6; }
+body.candle-neutral.christ-menu #menu-bar #btn-naoi { grid-column:7; }
+body.candle-neutral.christ-menu #menu-bar .share-menu-btn { grid-column:8; }
+body.candle-neutral.christ-menu #menu-bar #nav-prayer, body.candle-neutral.christ-menu #menu-bar #nav-psalm { grid-column:1 / span 3; grid-row:2; }
+body.candle-neutral.christ-menu #menu-bar #nav-music { grid-column:4 / span 2; grid-row:2; }
+@media (max-width:600px){
+  body.candle-neutral.christ-menu #menu-bar { grid-template-columns:repeat(3, minmax(0,1fr)) !important; }
+  body.candle-neutral.christ-menu #menu-bar button:not(.cat-nav button) { font-size:12px !important; height:40px !important; min-height:40px !important; }
+  body.candle-neutral.christ-menu #menu-bar #btn-music { grid-column:1; grid-row:3; }
+  body.candle-neutral.christ-menu #menu-bar #mBtn { grid-column:1; grid-row:4; }
+  body.candle-neutral.christ-menu #menu-bar .bot-btn[onclick="resetChurch()"] { grid-column:2; grid-row:3 / span 2; height:auto !important; }
+  body.candle-neutral.christ-menu #menu-bar #btn-naoi { grid-column:3; grid-row:3; }
+  body.candle-neutral.christ-menu #menu-bar .share-menu-btn { grid-column:3; grid-row:4; }
+  body.candle-neutral.christ-menu #menu-bar #nav-music { grid-column:1 / span 3; grid-row:5; }
 }
 
 /* ═══ ΚΟΥΜΠΙΑ ΣΥΜΒΟΛΩΝ ΘΡΗΣΚΕΙΩΝ (μόνο στον έναστρο ουρανό) ═══ */
@@ -1875,6 +1913,78 @@ body.il-searching #ep-arch-menu > *:not(#search-bar):not(#search-results):not(#e
     </div>
 
     <button class="ep-back-btn" id="ep-back-btn" onclick="epGoBack()">← επιστροφή</button>
+<style>
+/* ════ 28-12-2026: κατευθείαν στις πύλες ════ */
+html.il-direct #ep-door,html.il-direct #ep-back-btn{display:none!important}
+html.il-direct #ep-arch-menu{-webkit-text-size-adjust:100%;text-size-adjust:100%;--gcb:clamp(78px,calc(12.5vw + 28px),88px);--g:min(70px,calc((var(--mw,100vw) - 2px) / 4 - var(--aw)));--aw:60px;justify-content:flex-start!important;padding:max(4px,env(safe-area-inset-top)) max(4px,env(safe-area-inset-right)) max(4px,env(safe-area-inset-bottom)) max(4px,env(safe-area-inset-left))!important}
+#il-fit{display:flex;flex-direction:column;align-items:center;width:100%;flex:none;margin:auto 0;position:relative}
+html.il-direct .arch-row #ep-candle-teaser-wrap{position:absolute!important;top:calc(100% + 10px);bottom:auto!important;left:0;right:0!important;margin:0 auto!important;padding:0;justify-content:center;width:clamp(50px,12.5vw,64px)!important;height:clamp(50px,12.5vw,64px)!important}
+html.il-direct #ep-arch-menu .arch-label{max-width:none;letter-spacing:.02em;font-size:calc(clamp(11px,2.2vw,14px) * var(--ls,1))!important}
+html.il-direct #search-bar{width:100%;max-width:460px;box-sizing:border-box;z-index:40!important}
+html.il-direct #search-results{top:calc(100% + 4px)!important;left:0!important;right:0!important;z-index:100}
+html.il-direct #search-input{min-width:0}
+/* Επικεφαλιδα: ονομα, και στο ιδιο σημειο εναλλασσονται απαλα η φραση του χωρου και η σκεψη της ημερας */
+#il-id{display:none}
+html.il-direct #il-id{display:block;flex-shrink:0;width:100%;max-width:700px;text-align:center;margin:0 auto 4px;position:relative;z-index:2}
+#il-name{font-family:Cinzel,Georgia,serif!important;font-weight:600;color:#ffd75e;font-size:17px;line-height:1.2;letter-spacing:.14em;text-shadow:0 0 16px rgba(255,200,50,.55)}
+#il-lines{display:grid;align-items:center}
+#il-lines > *{grid-area:1/1}
+html.il-direct #ep-arch-menu #ep-subtitle{display:block!important;margin:0!important;padding:0 12px;font-size:13px!important;letter-spacing:.04em!important;line-height:1.35;animation:ilA 20s ease-in-out -6s infinite}
+html.il-direct #ep-arch-menu #daily-thought-box{animation:ilB 20s ease-in-out -6s infinite}
+/* 3 δευτερολεπτα η φραση στην αρχη, μετα αργη αλλαγη καθε 10 (σβησιμο 2 δευτερολεπτα) */
+@keyframes ilA{0%,100%{opacity:.5}5%,45%{opacity:1}55%,95%{opacity:0}}
+@keyframes ilB{0%,100%{opacity:.5}5%,45%{opacity:0}55%,95%{opacity:1}}
+@media (orientation:portrait) and (max-height:690px){
+ html.il-direct #ep-arch-menu #gt-wrap-2 button,html.il-direct #ep-arch-menu #ep-random-btn{min-height:34px!important}
+ html.il-direct #il-foot button[onclick="openAbout()"]{min-height:26px!important}
+}
+/* Η σκεψη της ημερας */
+html.il-direct #ep-arch-menu #daily-thought-box{flex-shrink:0;width:auto!important;max-width:660px!important;margin:0!important;padding:0 12px!important;background:none!important;border:0!important;line-height:1.35}
+html.il-direct #ep-arch-menu #dt-label{display:none}
+html.il-direct #ep-arch-menu #dt-text{display:inline!important;max-height:none!important;font-size:14px!important;line-height:1.35!important}
+html.il-direct #ep-arch-menu #dt-author{display:inline!important;font-size:12px!important}
+#il-foot{display:none}
+html.il-direct #il-foot{display:flex;flex-direction:column;align-items:center;flex-shrink:0;position:relative;z-index:10}
+html.il-direct #il-foot button{min-height:34px!important}
+html.il-direct #il-foot button[onclick="openAbout()"]{margin-top:4px!important;font-size:13px!important}
+html.il-direct #il-foot .notranslate{font-size:11px!important;opacity:.75!important}
+/* Χριστιανισμος: το κουτι του κεριου να μη σκεπαζει τα συμβολα */
+@media (max-width:600px) and (orientation:portrait),(orientation:landscape) and (max-height:600px){
+ body.candle-neutral[data-faith="christ"] .panagia-icon{height:44px!important;width:auto!important;margin-bottom:3px!important}
+ body.candle-neutral[data-faith="christ"] #dedication-text{height:44px!important;min-height:0!important}
+}
+/* Πλαγιο κινητο: και οι 7 πυλες σε μια σειρα, ολα σε μια οθονη */
+@media (orientation:landscape) and (max-height:600px){
+ html.il-direct #ep-arch-menu{--cw:calc((var(--mw,100vw) - 4px) / 7)}
+ html.il-direct #ep-arch-menu button{min-height:0!important}
+ html.il-direct #il-id{display:flex;align-items:center;justify-content:center;gap:4px;margin:0 auto 2px}
+ #il-name{flex:none}
+ html.il-direct #ep-arch-menu #dt-text{font-size:14px!important}
+ html.il-direct #ep-arch-menu #dt-author{font-size:11px!important}
+ html.il-direct #ep-arch-menu #search-bar{margin:0 0 3px!important}
+ html.il-direct #search-input{padding:5px 12px!important}
+ html.il-direct #ep-arch-menu #gt-wrap-2{margin:0 0 5px!important;flex-wrap:nowrap!important}
+ html.il-direct #ep-arch-menu #gt-wrap-2 > button,html.il-direct #ep-arch-menu #gt-btn-2{padding:6px 12px!important;font-size:12px!important;letter-spacing:0!important}
+ html.il-direct #ep-arch-menu .arch-grid{flex-direction:row;align-items:flex-start;justify-content:center;gap:0;padding:0;margin:0}
+ html.il-direct #ep-arch-menu .arch-row{display:contents}
+ html.il-direct #ep-arch-menu .arch-row .arch-btn{width:var(--cw)}
+ html.il-direct #ep-arch-menu .arch-svg{width:var(--aw);height:calc(var(--aw) * 1.3)}
+ html.il-direct #ep-arch-menu .arch-row .arch-label{width:var(--cw)!important;min-height:0;font-size:calc(12px * var(--ls,1))!important;line-height:1.15!important}
+ html.il-direct #ep-arch-menu .arch-label span{font-size:1em!important}
+ html.il-direct #ep-arch-menu .gold-circle-wrap{top:calc(100% + 5px)}
+ html.il-direct #ep-arch-menu .arch-row .gold-circle-wrap:first-child{left:3%}
+ html.il-direct #ep-arch-menu .arch-row .gold-circle-wrap:last-child{right:3%}
+ html.il-direct #ep-arch-menu .gold-circle-label{font-size:11px!important}
+ html.il-direct .arch-row #ep-candle-teaser-wrap{top:calc(100% + 5px);width:44px!important;height:44px!important}
+ html.il-direct #il-foot{display:grid;grid-template-columns:1fr 60px 1fr;align-items:center;margin-top:5px;width:calc(94% - 180px)}
+ html.il-direct #il-foot button{min-height:34px!important;height:44px;white-space:normal!important;line-height:1.15}
+ html.il-direct #il-foot button[onclick="openPathQuiz()"]{grid-column:1;justify-self:end;height:36px;padding:4px 10px!important;font-size:calc(12px * var(--qs,1))!important;letter-spacing:0!important;white-space:nowrap!important}
+ html.il-direct #il-foot button[onclick="openAbout()"]{grid-column:3;justify-self:start;margin:0!important;padding:0!important;font-size:13px!important;letter-spacing:0!important}
+ html.il-direct #il-foot .notranslate{grid-column:1 / 4;grid-row:2;margin-top:3px!important}
+}
+</style>
+<div id="il-foot"></div>
+
   </div>
 </div>
 
@@ -5788,7 +5898,7 @@ function renderDoorContent(contentList, textColor, dest, gateLabel){
 function epGoTo(dest){
   /* 'candle' = το κερί της αρχικής σελίδας → η σελίδα κεριών με τον έναστρο ουρανό
      και τα σύμβολα των θρησκειών, χωρίς Προσευχές & Ψαλμούς */
-  if(window.IL4ALL && dest==='church') dest='candle';   /* Innerlife 4all: και η Πύλη Προσευχής πάει στις θρησκείες */
+  if((window.IL4ALL || window.ILDIRECT) && dest==='church') dest='candle';   /* Innerlife 4all: και η Πύλη Προσευχής πάει στις θρησκείες */
   document.body.classList.toggle('candle-neutral', dest==='candle');
   if(dest==='candle') dest='church';
   function hidEntry(){
@@ -5940,7 +6050,7 @@ function _applyCandleMode(){
   if(!sb) return;
   if(neutral){
     buildFaithBar();
-    setFaith(_savedFaith(), false);
+    setFaith(window.ILDIRECT ? 'all' : _savedFaith(), false);  /* 28-12-2026: ανοίγει πάντα στο «Για όλους» */
   } else {
     sb.classList.remove('exotic-landscape');
     sb.style.backgroundImage = "url('"+BG_CHURCH+"')";
@@ -9722,6 +9832,7 @@ function setFaith(id, save){
   var vp = document.getElementById('church-viewport');
   if(save){ try{ localStorage.setItem('innerlife_faith', f.id); }catch(e){} }
   document.body.dataset.faith = f.id;
+  document.body.classList.toggle('christ-menu', !!window.ILDIRECT && f.id === 'christ');
   if(sb){
     if(f.id === 'all'){
       sb.classList.add('exotic-landscape');
@@ -9785,6 +9896,55 @@ window.addEventListener('load',function(){setTimeout(function(){try{epGoTo(m[1])
 /* 23-12-2026: στο οριζόντιο κινητό το «Τυχαίο κείμενο» μπαίνει στην ίδια γραμμή με τα άλλα κουμπιά */
 (function(){ var b=document.getElementById('ep-random-btn'), w=document.getElementById('gt-wrap-2'); if(!b||!w) return;
   var c=b.cloneNode(true); c.id='ep-random-btn-2'; c.className='ep-random-land'; w.appendChild(c); })();
+/* ════ 28-12-2026: κατευθείαν στις πύλες — μεταφορά κουμπιών από την παλιά πρώτη σελίδα ════ */
+(function(){
+  if(!window.ILDIRECT) return;
+  var d=document.getElementById('ep-door'), f=document.getElementById('il-foot');
+  var rows=document.querySelectorAll('#ep-arch-menu .arch-row');
+  rows[rows.length-1].insertBefore(document.getElementById('ep-candle-teaser-wrap'), rows[rows.length-1].lastElementChild);
+  f.appendChild(d.querySelector('button[onclick="openPathQuiz()"]'));
+  f.appendChild(d.querySelector('button[onclick="openAbout()"]'));
+  f.appendChild(d.querySelector('[data-grapse-mou]').parentNode);
+  window.goBackToEntrance=window.epGoBack=function(){ goBackToDoors(); };
+  var sb=document.getElementById('search-bar');
+  var id=document.createElement('div'); id.id='il-id';
+  id.innerHTML='<div id="il-name" class="notranslate" translate="no">INNERLIFE</div><div id="il-lines"></div>';
+  sb.parentNode.insertBefore(id, sb);
+  id.lastChild.appendChild(document.getElementById('ep-subtitle'));
+  id.lastChild.appendChild(document.getElementById('daily-thought-box'));
+  sb.appendChild(document.getElementById('search-results'));
+  /* Όλα σε μια οθόνη, σε κάθε συσκευή: μετράμε τον πραγματικό χώρο και τα πραγματικά γράμματα */
+  var m=document.getElementById('ep-arch-menu'), w=document.createElement('div'); w.id='il-fit';
+  while(m.firstChild) w.appendChild(m.firstChild);
+  m.appendChild(w);
+  var labels=w.querySelectorAll('.arch-label'), quiz=f.querySelector('button');
+  function textWidth(e){ var g=document.createRange(); g.selectNodeContents(e); return g.getBoundingClientRect().width; }
+  function over(){ return m.scrollHeight-m.clientHeight; }
+  function fit(){
+    if(!m.clientHeight) return;
+    var c=getComputedStyle(m), mw=m.clientWidth-parseFloat(c.paddingLeft)-parseFloat(c.paddingRight);
+    var land=matchMedia('(orientation:landscape) and (max-height:600px)').matches;
+    var set=function(k,v){ m.style.setProperty(k,v); };
+    w.style.zoom=1; set('--mw',mw+'px'); set('--ls',1); set('--qs',1);
+    var most=land?Math.min(mw*.115,140):Math.min(mw*.2,150), least=Math.min(most,land?44:Math.min(mw*.135,64));
+    set('--aw',least+'px');
+    /* γράμματα κάτω από τις πύλες: όσο χωράει η πιο μακριά λέξη */
+    var cell=mw/(land?7:4)-4, big=0;
+    labels.forEach(function(l){ big=Math.max(big,textWidth(l)); });
+    if(big>cell) set('--ls',Math.max(.6,cell/big*.99));
+    if(land){ var room=(f.clientWidth-60)/2-24, q=textWidth(quiz); if(q>room) set('--qs',Math.max(.6,room/q*.98)); }
+    /* πύλες όσο μεγαλύτερες γίνεται */
+    var lo=least, hi=most, i;
+    if(over()<=0){ for(i=0;i<8;i++){ var mid=(lo+hi)/2; set('--aw',mid+'px'); if(over()<=0) lo=mid; else hi=mid; } set('--aw',lo+'px'); }
+    else for(i=0;i<20 && over()>0;i++) w.style.zoom=(1-(i+1)*.025).toFixed(3);   /* ύστατη λύση: μικραίνουν όλα λίγο */
+  }
+  var t=0; function later(){ clearTimeout(t); t=setTimeout(fit,60); }
+  epOpenMenu(); fit();
+  addEventListener('resize',later); addEventListener('orientationchange',function(){ later(); setTimeout(fit,400); }); addEventListener('load',later);
+  if(document.fonts && document.fonts.ready) document.fonts.ready.then(later);
+  if(window.ResizeObserver) new ResizeObserver(later).observe(m);
+  new MutationObserver(later).observe(w,{childList:true,characterData:true,subtree:true});   /* π.χ. μετάφραση */
+})();
 /* ════ ΝΕΑ ΠΡΩΤΗ ΣΕΛΙΔΑ: 10 πόρτες — δοκιμή 22-12-2026 ════ */
 (function(){
   var G=[
